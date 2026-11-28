@@ -25,6 +25,7 @@ Un juego de lógica y deducción donde cada intento te acerca más a la verdad.
 
 - 🎮 **Modo Solo**: Desafía a la computadora y mejora tu tiempo
 - ⚔️ **Modo VS**: Duelos por turnos con árbitro en el servidor y salas guardadas en MongoDB
+- 👥 **Sala grupal (2–4)**: Código común, pistas privadas, rondas simultáneas de 60 segundos y victorias compartidas
 - 🏆 **Salón de la Fama**: Compite por el primer lugar en el ranking global
 - 🎨 **Estética cartoon**: Personajes vectoriales originales, colores cálidos y un tablero táctil
 - 📱 **Responsive**: Juega desde cualquier dispositivo
@@ -86,7 +87,7 @@ npm run dev
 
 El juego estará disponible en **http://localhost:4321** 🎉
 
-El modo individual no necesita una base de datos. Para habilitar **VS y los resultados
+El modo individual no necesita una base de datos. Para habilitar **VS, salas grupales y los resultados
 globales**, copia `.env.example` a `.env` y configura:
 
 ```dotenv
@@ -212,6 +213,42 @@ El cliente consulta los cambios cada 1,8 segundos, sin solicitudes solapadas.
 Al ocultar la pestaña se pausa la consulta y al volver se recupera el estado.
 Las interrupciones temporales usan reintentos con espera creciente. Si vas a
 estar en segundo plano más de 90 segundos, tu rival podría declarar el abandono.
+
+### 👥 Sala grupal (2–4 jugadores)
+
+- En el menú principal, pulsa **Sala grupal**, elige una capacidad de 2, 3 o 4
+  personas y comparte el enlace `?group=CODIGO` o el código de ocho caracteres.
+- Cada persona necesita su propio dispositivo o perfil de navegador. La cookie
+  privada permite recuperar su plaza al recargar con el mismo navegador.
+- Todos pulsan **Estoy listo**. El anfitrión puede comenzar con al menos dos
+  participantes: no es obligatorio llenar la sala.
+- El servidor genera un código común de cuatro dígitos únicos, incluido el cero.
+  Nadie elige ni recibe el secreto antes de terminar.
+- Cada persona puede enviar un intento por ronda de **60 segundos**. Las pistas
+  se entregan de forma privada cuando todos envían o vence el plazo. Los demás
+  solo ven quién ha enviado, nunca sus números ni sus pistas, incluso al terminar.
+- Quien no envía pierde el intento de esa ronda. Si varias personas aciertan
+  en la misma ronda, todas ganan y suman una victoria al marcador de la sala.
+- No se admiten jugadores nuevos durante una partida. Al terminar, el anfitrión
+  puede preparar otra: se conservan las victorias y todos confirman de nuevo que
+  están listos. El lobby vuelve a admitir participantes si hay plazas.
+- Una ausencia de **90 segundos** libera la plaza en la siguiente petición
+  autorizada; salir explícitamente la libera de inmediato. Si sale el anfitrión,
+  se asigna al primer participante activo. Con menos de dos durante la partida,
+  esta se cierra sin conceder nuevas victorias por abandono.
+- La consulta de estado usa el mismo intervalo y recuperación de conexión que
+  el VS. Al ocultar la pestaña se pausa: vuelve antes de 90 segundos para conservar
+  tu plaza. La libreta de notas es local y se reinicia al recargar.
+
+La API `/api/groups` y `/api/groups/[code]` usa una colección independiente,
+`group_rooms`, con índice TTL, control de revisión e identificadores de acción
+para evitar intentos y victorias duplicados. No modifica salas ni resultados VS.
+Los marcadores grupales no se publican en los rankings existentes.
+
+Los plazos los comprueba el servidor al recibir consultas o acciones, sin procesos
+en segundo plano ni WebSockets. Un intento recibido después del plazo se rechaza:
+el servidor cierra primero la ronda vencida. Las salas caducan tras 30 minutos
+sin actividad y tienen un máximo absoluto de 24 horas.
 
 ---
 

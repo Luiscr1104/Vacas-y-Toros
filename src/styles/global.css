@@ -15,7 +15,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 button, a, input, summary { -webkit-tap-highlight-color: transparent; }
@@ -273,7 +273,7 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", ui-rounded, system-ui, sans-ser
 .duel-tabs button[aria-pressed="true"] { background: var(--paper); border-color: #d1d6c2; box-shadow: 0 2px 0 #d1d6c2; }
 .duel-lobby-form { text-align: left; }
 .duel-lobby-form label { display: block; font-size: 12px; font-weight: 800; margin: 16px 0 7px; }
-.duel-lobby-form input, .invite-card input { display: block; width: 100%; border: 1.5px solid #c6cfb8; border-radius: 9px; padding: 13px; background: #fffef9; color: var(--ink); font-size: 14px; }
+.duel-lobby-form input, .duel-lobby-form select, .invite-card input { display: block; width: 100%; border: 1.5px solid #c6cfb8; border-radius: 9px; padding: 13px; background: #fffef9; color: var(--ink); font-size: 14px; }
 .duel-lobby-form .room-code-input { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 4px; text-transform: uppercase; }
 .duel-lobby-form .ranch-button { width: 100%; margin: 24px 0 20px; }
 .duel-lobby > .fine-print { font-size: 10px; }
@@ -340,6 +340,22 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", ui-rounded, system-ui, sans-ser
 .duel-notice > span { flex: 1; }
 .duel-notice .text-button { flex-shrink: 0; font-size: 11px; }
 .duel-expiry { text-align: center; margin-top: 25px; }
+
+.group-promo { display: flex; align-items: center; gap: 22px; padding: 25px; margin-top: 24px; }
+.group-promo > svg { flex-shrink: 0; }
+.group-promo > div { flex: 1; min-width: 0; }
+.group-promo h2 { font-size: 25px; line-height: 1.2; margin: 8px 0; }
+.group-promo p { color: #727b64; font-size: 12px; line-height: 1.7; }
+.group-promo .ranch-button { flex-shrink: 0; }
+.duel-game-layout h2#group-guess-title { font-size: 28px; letter-spacing: -.9px; margin-top: 8px; line-height: 1.15; }
+.duel-result > .history-card { margin-top: 24px; text-align: left; }
+
+@media (max-width: 600px) {
+  .group-promo { flex-wrap: wrap; padding: 20px; gap: 15px; }
+  .group-promo > div { flex-basis: calc(100% - 55px); }
+  .group-promo .ranch-button { width: 100%; }
+  .group-promo h2 { font-size: 21px; }
+}
 
 @keyframes tilePop { from { transform: scale(.9); } to { transform: scale(1); } }
 @keyframes clueIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }

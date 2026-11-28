@@ -5,7 +5,7 @@ import { readStats, type Stats } from '../lib/stats';
 import { formatTime } from '../lib/game';
 
 interface MainMenuProps {
-    onStartGame: (mode: 'solo' | 'vs') => void;
+    onStartGame: (mode: 'solo' | 'vs' | 'group') => void;
     onTutorial: () => void;
 }
 
@@ -55,6 +55,12 @@ export default function MainMenu({ onStartGame, onTutorial }: MainMenuProps) {
                     <span className="duel-link">Armar un duelo <Icon name="arrow" size={19} /></span>
                     <span className="duel-doodle" aria-hidden="true">↗</span>
                 </button>
+            </section>
+
+            <section className="group-promo paper-card" aria-label="Modo grupal">
+                <Icon name="users" size={32} />
+                <div><span className="eyebrow">DE 2 A 4 DETECTIVES</span><h2>Un misterio para todo el grupo.</h2><p>Un código común, pistas privadas y victorias compartidas si acertáis en la misma ronda.</p></div>
+                <button className="ranch-button primary" onClick={() => onStartGame('group')}>Sala grupal <Icon name="arrow" /></button>
             </section>
 
             <section className="home-stats" aria-label="Tus estadísticas en este dispositivo">
