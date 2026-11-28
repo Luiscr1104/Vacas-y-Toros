@@ -229,6 +229,13 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", ui-rounded, system-ui, sans-ser
 .tutorial-card h1 { font-size: 38px; line-height: 1.15; letter-spacing: -1.2px; margin: 15px 0; }
 .tutorial-card h1 > span { color: #b9573e; }
 .tutorial-card > p { color: #737966; font-size: 13px; line-height: 1.8; max-width: 390px; margin: 0 auto; }
+.tutorial-video { margin: 25px 0 0; }
+.tutorial-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); }
+.tutorial-video video:focus-visible { outline: 3px solid #b95036; outline-offset: 5px; }
+.tutorial-video figcaption { color: #737966; font-size: 10px; line-height: 1.7; margin-top: 9px; }
+.tutorial-transcript { margin-top: 12px; font-size: 12px; text-align: left; color: #68705f; }
+.tutorial-transcript summary { cursor: pointer; font-weight: 800; }
+.tutorial-transcript p { margin-top: 8px; line-height: 1.8; }
 .tutorial-example { background: #f4f1e4; border-radius: 12px; padding: 24px; margin-top: 24px; }
 .code-tiles.small { max-width: 250px; margin: 14px auto 20px; }
 .small .code-tile { height: 57px; font-size: 28px; background: #fffdf7; border-color: #c8ceba; }

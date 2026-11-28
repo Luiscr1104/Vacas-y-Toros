@@ -123,6 +123,7 @@ de respaldo si no hay conexión.
 | `npm run check` | Comprueba los tipos de TypeScript |
 | `npm run test:integration` | Prueba concurrencia y persistencia con un MongoDB temporal |
 | `npm run test:e2e` | Prueba dos navegadores, reconexión, respuestas perdidas y revanchas |
+| `npm run video:tutorial` | Regenera el MP4 cartoon de 12 segundos y su imagen de portada (opcional) |
 | `npm audit` | Comprueba alertas de dependencias |
 
 Las pruebas de integración y navegador usan `mongodb-memory-server-core`, **nunca la base
@@ -312,6 +313,26 @@ El juego incluye efectos de sonido para:
 - 🔘 Clicks y navegación
 
 **Nota**: Los sonidos se pueden silenciar desde los controles del juego.
+
+### Tutorial cartoon en video
+
+El tutorial incluye un MP4 local de **12 segundos** en `public/videos/`, con las
+mascotas SVG originales, fichas animadas, textos en español, música y efectos
+sintetizados. No contiene narración de voz. Explica solo las reglas básicas:
+cuatro dígitos únicos, toros en la posición correcta y vacas en otra posición.
+El ejemplo `1234` / `1478` conserva sus pistas correctas: un toro y una vaca.
+
+El reproductor no arranca automáticamente ni precarga el MP4. Tiene controles,
+portada estática, subtítulos opcionales en español y respeta el silencio global.
+Las reglas escritas y el ejemplo interactivo siguen disponibles si el video falla
+o no quieres reproducir animaciones.
+
+Los archivos terminados se sirven directamente; **FFmpeg no es necesario para
+ejecutar ni desplegar el juego**. Para regenerarlos, instala FFmpeg con soporte
+H.264/AAC y el Chromium de Playwright (`npx playwright install chromium`), y ejecuta
+`npm run video:tutorial`. El render usa las dependencias de desarrollo existentes,
+no llama a servicios de IA ni necesita créditos. Su fuente está en
+`scripts/generate-tutorial-video.mjs` y `scripts/lib/tutorial-animation.mjs`.
 
 ---
 

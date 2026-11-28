@@ -68,7 +68,7 @@ export default function App() {
             </header>
 
             {screen === 'home' && <MainMenu onStartGame={mode => mode === 'solo' ? startSolo() : navigate(mode)} onTutorial={() => navigate('tutorial')} />}
-            {screen === 'tutorial' && <main className="tutorial-page"><button className="text-button" onClick={exitToMainMenu}><Icon name="back" size={18} /> Volver al rancho</button><Tutorial onDone={() => {
+            {screen === 'tutorial' && <main className="tutorial-page"><button className="text-button" onClick={exitToMainMenu}><Icon name="back" size={18} /> Volver al rancho</button><Tutorial muted={isMuted} onDone={() => {
                 try { localStorage.setItem('vyt-learned', 'true'); } catch { /* Optional persistence. */ }
                 audio.play('start');
                 navigate('solo');

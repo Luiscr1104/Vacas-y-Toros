@@ -9,6 +9,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:integration": "node --experimental-strip-types --test tests/integration/*.test.mjs",
     "test:e2e": "playwright test",
+    "video:tutorial": "node scripts/generate-tutorial-video.mjs",
     "check": "tsc --noEmit",
     "astro": "astro"
   },
